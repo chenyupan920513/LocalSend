@@ -1,0 +1,9 @@
+# UniFFI / Rust 编译产物 — 由 `cargo ndk` / `xcodegen` 每次构建生成
+android/app/src/main/jniLibs/
+ios/*.a
+
+# Android debug 签名 keystore — 每个开发者本机自己生成
+android/app/debug.keystore
+
+# Kotlin 编译器缓存与错误日志
+android/.kotlin/

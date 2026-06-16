@@ -1,0 +1,47 @@
+# Dependencies
+**/node_modules/
+
+# Build artifacts
+dist/
+build/
+.expo/
+coverage/
+
+# TypeScript / Node temp files
+*.tsbuildinfo
+expo-env.d.ts
+.eslintcache
+.DS_Store
+
+# Rust
+target/
+core/bindings/
+
+# Gradle / Android
+.gradle/
+local.properties
+*.iml
+.cxx/
+**/*.so
+
+# Xcode / iOS
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+DerivedData/
+ios/Pods/
+ios/build/
+
+# IDE / tooling
+.idea/
+.vscode/
+.claude/
+
+# Claude skills (auto-installed, locked by skills-lock.json)
+skills/
+skills-lock.json
+
+# pnpm project: redundant npm lock file
+package-lock.json
+
+# Personal/local npm/pnpm config — kept out of repo (see README for project defaults)
+.npmrc

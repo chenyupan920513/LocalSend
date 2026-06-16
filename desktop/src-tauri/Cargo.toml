@@ -1,0 +1,48 @@
+[package]
+name = "local-send"
+version = "1.0.0"
+description = "LocalSend - LAN file transfer application"
+authors = ["LocalSend Team"]
+edition = "2021"
+
+[lib]
+name = "local_send_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+localsend-core = { path = "../../core" }
+
+tauri = { version = "2", features = ["devtools", "macos-private-api"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-store = "2"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["multipart"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors"] }
+socket2 = { version = "0.5", features = ["all"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+local-ip-address = "0.6"
+sha2 = "0.10"
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+hostname = "0.4"
+mime_guess = "2.0"
+async-trait = "0.1"
+uniffi = { version = "0.31.1", features = ["cli"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

@@ -1,0 +1,7 @@
+module core_adapterFFI {
+    header "core_adapterFFI.h"
+    export *
+    use "Darwin"
+    use "_Builtin_stdbool"
+    use "_Builtin_stdint"
+}

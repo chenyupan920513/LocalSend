@@ -1,0 +1,13 @@
+[package]
+name = "binding-generator"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "generate-bindings"
+path = "generate-bindings.rs"
+
+[dependencies]
+uniffi_bindgen = "0.31.1"
+camino = "1.1"
+anyhow = "1"

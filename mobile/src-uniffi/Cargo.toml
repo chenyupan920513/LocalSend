@@ -1,0 +1,40 @@
+[package]
+name = "core-adapter"
+version = "0.1.0"
+edition = "2021"
+description = "UniFFI binding layer for LocalSend mobile (Android/iOS) - proc-macro mode"
+authors = ["LocalSend Team"]
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+name = "core_adapter"
+
+[dependencies]
+# Core business logic - using alias to avoid name collision with std/core
+lscore = { package = "localsend-core", path = "../../core" }
+
+# UniFFI proc-macro mode
+uniffi = { version = "0.31", features = ["tokio"] }
+
+# For #[derive(thiserror::Error)]
+thiserror = "2"
+
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
+
+# For async_trait in adapter impls
+async-trait = "0.1"
+
+# For mutex
+parking_lot = "0.12"
+
+# For serializing CoreEvent
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Android-only: bridge tracing to logcat. core/ stays platform-agnostic,
+# the JNI entry here is the right place for Android-specific deps.
+[target.'cfg(target_os = "android")'.dependencies]
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-android = "0.1"
